@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Login — OBank</title>
+  <style>
+    :root{
+      --bg:#000000;
+      --card-bg: rgba(255,255,255,0.02);
+      --white: #ffffff;
+      --yellow: #A3D5FF; /* pastel blue accent (was yellow) */
+      --input-border: var(--yellow);
+      --glow: rgba(255,255,255,0.12);
+    }
+    html,body{height:100%;}
+    body {
+      margin:0; padding:0; min-height:100%;
+      display:flex; align-items:center; justify-content:center;
+      background:var(--bg); color:var(--white); font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    .container {
+      width:100%; max-width:480px; padding:2rem; box-sizing:border-box;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius:12px; padding:2rem; box-sizing:border-box;
+      box-shadow: 0 12px 60px var(--glow);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .brand {
+      font-size:28px; margin:0 0 1.25rem 0; display:flex; align-items:center; gap:0.5rem; justify-content:center; text-align:center;
+    }
+    .brand-o{ color:var(--white); font-weight:800; font-size:32px; line-height:1; }
+    .brand-bank{ display:inline-block; background:var(--yellow); color:#000; padding:0.18rem 0.5rem; border-radius:4px; font-weight:800; }
+
+    form { display:flex; flex-direction:column; gap:0.75rem }
+
+    .field { position:relative }
+    label { display:block; font-size:0.9rem; color:var(--white); margin-bottom:0.25rem }
+    input[type="text"], input[type="password"], input[type="email"]{
+      width:100%; padding:0.75rem 3.2rem 0.75rem 0.75rem; background:transparent; color:var(--white); border-radius:8px; border:2px solid var(--input-border); box-sizing:border-box; outline:none; font-size:1rem; line-height:1.2;
+    }
+
+    /* eye button - better vertically centered */
+    .toggle-pass {
+      position:absolute; right:8px; top:70%; transform:translateY(-50%); background:transparent; border:none; color:var(--white); padding:8px; display:flex; align-items:center; justify-content:center; cursor:pointer; border-radius:6px; height:auto; line-height:1;
+    }
+    .toggle-pass svg{ display:block }
+    .toggle-pass:active{ transform:translateY(-50%) scale(0.98) }
+
+    .actions { display:flex; align-items:center; justify-content:center; margin-top:0.5rem }
+    .submit-btn{
+      background:var(--white); color:#000; border:none; padding:0.65rem 1rem; border-radius:8px; font-weight:700; cursor:pointer; min-width:140px;
+    }
+
+    .signup { color:var(--yellow); text-decoration:none; font-weight:700 }
+
+    .note { margin-top:1rem; color:var(--white); opacity:0.95; font-size:0.95rem; text-align:center }
+
+    @media (max-width:420px){ .container{ padding:1rem } }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function(){
+      const pwd = document.getElementById('password');
+      const toggle = document.getElementById('togglePassword');
+      if(!pwd || !toggle) return;
+
+      const show = ()=> { pwd.type='text'; };
+      const hide = ()=> { pwd.type='password'; };
+
+      // Pointer events (covers mouse/touch)
+      toggle.addEventListener('pointerdown', (e)=>{ e.preventDefault(); show(); });
+      toggle.addEventListener('pointerup', (e)=>{ e.preventDefault(); hide(); });
+      toggle.addEventListener('pointerleave', hide);
+      toggle.addEventListener('pointercancel', hide);
+
+      // Keyboard accessibility: hold Space or Enter
+      toggle.addEventListener('keydown', (e)=>{ if(e.key===' '|| e.key==='Enter'){ e.preventDefault(); show(); } });
+      toggle.addEventListener('keyup', (e)=>{ if(e.key===' '|| e.key==='Enter'){ e.preventDefault(); hide(); } });
+
+      // Ensure touchend also hides (some browsers)
+      toggle.addEventListener('touchend', hide);
+    });
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1 class="brand"><span class="brand-o">O</span><span class="brand-bank">Bank</span></h1>
+
+      <form method="post" action="">
+        {% csrf_token %}
+
+        <div class="field">
+          <label for="username">Email</label>
+          <input id="username" name="username" type="email" placeholder="seu@universidade.edu" required autofocus />
+        </div>
+
+        <div class="field">
+          <label for="password">Senha</label>
+          <input id="password" name="password" type="password" placeholder="Sua senha" required />
+          <button id="togglePassword" class="toggle-pass" type="button" aria-pressed="false" title="Pressione e segure para ver a senha">
+            <!-- simple eye icon -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="12" cy="12" r="3" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="submit-btn">Entrar</button>
+        </div>
+
+        <p class="note">Não tem conta? <a class="signup" href="{% url 'register' %}">Cadastre-se</a> para começar.</p>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
