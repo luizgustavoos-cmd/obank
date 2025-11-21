@@ -70,14 +70,8 @@
 				</div>
 
 				<div class="field">
-					<label for="student_id">Matrícula / Número USP</label>
-					<input id="student_id" name="student_id" type="text" placeholder="Opcional" />
-				</div>
-
-				<!-- Optional admin code: if matches env var ADMIN_REGISTRATION_CODE user becomes admin -->
-				<div class="field">
-					<label for="admin_code">Código de administrador (opcional)</label>
-					<input id="admin_code" name="admin_code" type="text" placeholder="Somente para convites administrativos" />
+					<label for="phone">Número de telefone</label>
+					<input id="phone" name="phone" type="text" placeholder="(87) 9 9191-9191" oninput="this.value = this.value.replace(/\D/g, '').replace(/(\d{2})(\d{1})(\d{4})(\d{4})/, '($1) $2 $3-$4');" required />
 				</div>
 
 				<div class="actions">

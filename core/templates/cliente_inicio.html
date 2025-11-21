@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OBank - Área do Cliente</title>
+    <style>
+        :root {
+            --bg: #000000;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --white: #ffffff;
+            --accent: #A3D5FF;
+            --input-border: var(--accent);
+            --glow: rgba(255, 255, 255, 0.12);
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: var(--bg);
+            color: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            padding: 2rem;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 12px 60px var(--glow);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            text-align: center;
+        }
+
+        .brand {
+            font-size: 32px;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .brand-o {
+            color: var(--white);
+            font-weight: 800;
+        }
+
+        .brand-bank {
+            display: inline-block;
+            background: var(--accent);
+            color: #000;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+        }
+
+        .btn {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px var(--accent);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: none;
+        }
+
+        .balance {
+            font-size: 1.5rem;
+            margin-top: 1rem;
+            color: var(--accent);
+        }
+
+        .note {
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1 class="brand">
+                <span class="brand-o">O</span><span class="brand-bank">Bank</span>
+            </h1>
+            <p class="balance">Saldo: R$ 1.000,00</p>
+            <div class="actions">
+                <button class="btn">Transferir</button>
+                <button class="btn">Histórico</button>
+                <button class="btn">Configurações</button>
+            </div>
+            <p class="note">Conecte-se com seus colegas e realize transações fictícias de forma simples e segura.</p>
+        </div>
+    </div>
+</body>
+</html>
